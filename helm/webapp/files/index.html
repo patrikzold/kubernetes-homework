@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Kubernetes homework</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 40px auto; }
+    button { padding: 8px 14px; margin: 0 6px 6px 0; }
+    pre { background: #eee; padding: 12px; min-height: 80px; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes homework</h1>
+  <p>OQ8THX - page version 1</p>
+  <button onclick="call('/api/message')">Backend message</button>
+  <button onclick="call('/api/info')">Backend info</button>
+  <button onclick="call('/api/compute?seconds=3')">CPU calculation (3 s)</button>
+  <pre id="out">Press a button.</pre>
+  <script>
+    async function call(url) {
+      const out = document.getElementById('out');
+      out.textContent = 'Loading ' + url;
+      try {
+        const r = await fetch(url);
+        out.textContent = JSON.stringify(await r.json(), null, 2);
+      } catch (e) {
+        out.textContent = 'Error: ' + e;
+      }
+    }
+  </script>
+</body>
+</html>
